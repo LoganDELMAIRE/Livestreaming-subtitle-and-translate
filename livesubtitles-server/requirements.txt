@@ -1,0 +1,10 @@
+faster-whisper>=1.0.0
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.9
+pydantic>=2.0.0
+argostranslate>=1.9.0
+torch>=2.0.0
+# Optional — audio quality enhancement (background noise)
+noisereduce>=3.0.0
+soundfile>=0.12.0

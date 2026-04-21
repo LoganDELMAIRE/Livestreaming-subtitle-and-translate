@@ -1,0 +1,25 @@
+# Node
+node_modules/
+livesubtitles-extension/dist/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Whisper model cache (downloaded automatically)
+# ~/.cache/huggingface/ — not in repo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.user

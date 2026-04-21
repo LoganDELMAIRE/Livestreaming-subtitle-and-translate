@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiveSubtitles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="rgba(0,229,255,0.2)" stroke="#00e5ff" stroke-width="1.5"/>
+            <path d="M8 12h8M8 8.5h8M10 15.5h4" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="brand">LiveSubtitles</span>
+          <span class="tagline">Whisper local — Temps réel</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Statut serveur -->
+    <div class="server-status" id="serverStatus">
+      <span class="server-dot" id="serverDot"></span>
+      <span id="serverText">Vérification du serveur...</span>
+    </div>
+
+    <!-- Toggle principal -->
+    <div class="toggle-section">
+      <div class="toggle-card" id="toggleCard">
+        <div class="toggle-info">
+          <div class="toggle-status-wrapper">
+            <div class="pulse-ring" id="pulseRing"></div>
+            <div class="status-dot" id="statusDot"></div>
+          </div>
+          <div class="toggle-text">
+            <span class="toggle-label" id="toggleLabel">Sous-titres désactivés</span>
+            <span class="toggle-sublabel" id="toggleSublabel">Cliquez pour activer</span>
+          </div>
+        </div>
+        <label class="switch" for="mainToggle">
+          <input type="checkbox" id="mainToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Paramètres -->
+    <div class="settings-section">
+
+      <div class="section-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M12 2v2M12 20v2M20 12h2M2 12h2"/>
+        </svg>
+        Langues
+      </div>
+
+      <!-- Langue source -->
+      <div class="setting-group">
+        <label class="setting-label" for="sourceLang">Langue du streamer</label>
+        <select class="select-field" id="sourceLang">
+          <option value="auto">🌐 Détection automatique</option>
+          <option value="en">🇬🇧 Anglais</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="es">🇪🇸 Espagnol</option>
+          <option value="de">🇩🇪 Allemand</option>
+          <option value="it">🇮🇹 Italien</option>
+          <option value="pt">🇵🇹 Portugais</option>
+          <option value="ru">🇷🇺 Russe</option>
+          <option value="zh">🇨🇳 Chinois</option>
+          <option value="ja">🇯🇵 Japonais</option>
+          <option value="ko">🇰🇷 Coréen</option>
+          <option value="ar">🇸🇦 Arabe</option>
+          <option value="nl">🇳🇱 Néerlandais</option>
+          <option value="pl">🇵🇱 Polonais</option>
+          <option value="tr">🇹🇷 Turc</option>
+          <option value="sv">🇸🇪 Suédois</option>
+          <option value="uk">🇺🇦 Ukrainien</option>
+        </select>
+      </div>
+
+      <!-- Langue cible -->
+      <div class="setting-group">
+        <label class="setting-label" for="targetLang">Traduire vers</label>
+        <select class="select-field" id="targetLang">
+          <option value="fr">🇫🇷 Français</option>
+          <option value="en">🇬🇧 Anglais</option>
+          <option value="es">🇪🇸 Espagnol</option>
+          <option value="de">🇩🇪 Allemand</option>
+          <option value="it">🇮🇹 Italien</option>
+          <option value="pt">🇵🇹 Portugais</option>
+          <option value="ru">🇷🇺 Russe</option>
+          <option value="zh">🇨🇳 Chinois</option>
+          <option value="ja">🇯🇵 Japonais</option>
+          <option value="ko">🇰🇷 Coréen</option>
+          <option value="ar">🇸🇦 Arabe</option>
+          <option value="nl">🇳🇱 Néerlandais</option>
+          <option value="pl">🇵🇱 Polonais</option>
+          <option value="tr">🇹🇷 Turc</option>
+          <option value="sv">🇸🇪 Suédois</option>
+          <option value="uk">🇺🇦 Ukrainien</option>
+        </select>
+      </div>
+
+      <!-- Modèle Whisper -->
+      <div class="setting-group">
+        <label class="setting-label" for="whisperModel">Modèle Whisper</label>
+        <select class="select-field" id="whisperModel">
+          <option value="tiny">Tiny — très rapide, qualité faible</option>
+          <option value="base">Base — rapide, qualité correcte</option>
+          <option value="small">Small — équilibré</option>
+          <option value="medium">Medium — haute qualité</option>
+          <option value="large-v3">Large v3 — meilleure qualité (GPU)</option>
+        </select>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="section-title mini">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="3" width="20" height="14" rx="2"/>
+          <path d="M8 21h8M12 17v4"/>
+        </svg>
+        Apparence
+      </div>
+
+      <!-- Thème couleur -->
+      <div class="setting-group">
+        <label class="setting-label">Couleur des sous-titres</label>
+        <div class="color-picker" id="colorPicker">
+          <button class="color-btn active" data-theme="white" title="Blanc">
+            <span class="color-dot" style="background:#ffffff;border-color:rgba(255,255,255,0.3)"></span>
+            <span>Blanc</span>
+          </button>
+          <button class="color-btn" data-theme="cyan" title="Cyan">
+            <span class="color-dot" style="background:#00e5ff;border-color:rgba(0,229,255,0.4)"></span>
+            <span>Cyan</span>
+          </button>
+          <button class="color-btn" data-theme="yellow" title="Jaune">
+            <span class="color-dot" style="background:#ffd600;border-color:rgba(255,214,0,0.4)"></span>
+            <span>Jaune</span>
+          </button>
+          <button class="color-btn" data-theme="green" title="Vert">
+            <span class="color-dot" style="background:#69ff47;border-color:rgba(105,255,71,0.4)"></span>
+            <span>Vert</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Taille de police -->
+      <div class="setting-group">
+        <label class="setting-label" for="fontSize">Taille : <span id="fontSizeValue">22</span>px</label>
+        <input type="range" class="range-field" id="fontSize" min="12" max="48" value="22" step="1" />
+      </div>
+
+      <!-- Position -->
+      <div class="setting-group">
+        <label class="setting-label">Position</label>
+        <div class="position-picker" id="positionPicker">
+          <button class="pos-btn" data-pos="top">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="5" rx="1"/>
+              <rect x="3" y="16" width="18" height="5" rx="1" opacity="0.2"/>
+            </svg>
+            Haut
+          </button>
+          <button class="pos-btn" data-pos="middle">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="9.5" width="18" height="5" rx="1"/>
+            </svg>
+            Milieu
+          </button>
+          <button class="pos-btn active" data-pos="bottom">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="5" rx="1" opacity="0.2"/>
+              <rect x="3" y="16" width="18" height="5" rx="1"/>
+            </svg>
+            Bas
+          </button>
+        </div>
+      </div>
+
+      <!-- Options -->
+      <div class="setting-group">
+        <label class="toggle-option" for="showOriginal">
+          <span class="toggle-option-text">
+            <span class="toggle-option-label">Afficher le texte original</span>
+            <span class="toggle-option-sub">Affiche la langue source en petit</span>
+          </span>
+          <label class="switch-sm" for="showOriginal">
+            <input type="checkbox" id="showOriginal" checked />
+            <span class="slider-sm"></span>
+          </label>
+        </label>
+      </div>
+
+      <div class="setting-group">
+        <label class="toggle-option" for="autoActivate">
+          <span class="toggle-option-text">
+            <span class="toggle-option-label">Activation automatique</span>
+            <span class="toggle-option-sub">Active au chargement de chaque page</span>
+          </span>
+          <label class="switch-sm" for="autoActivate">
+            <input type="checkbox" id="autoActivate" />
+            <span class="slider-sm"></span>
+          </label>
+        </label>
+      </div>
+
+    </div>
+
+    <footer class="footer">
+      <span>LiveSubtitles v3.0</span>
+      <span class="separator">•</span>
+      <span>Whisper local + ArgosTranslate</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

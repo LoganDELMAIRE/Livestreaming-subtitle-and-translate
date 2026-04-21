@@ -1,0 +1,138 @@
+/* ============================================
+   LiveSubtitles v3 - Subtitle Overlay Styles
+   ============================================ */
+
+#livesubtitles-container {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  width: 80%;
+  max-width: 900px;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.ls-subtitle-box {
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 10px 20px;
+  text-align: center;
+  max-width: 100%;
+  animation: ls-fadein 0.2s ease;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+}
+
+.ls-subtitle-original {
+  font-size: 14px;
+  color: rgba(200, 200, 220, 0.7);
+  line-height: 1.4;
+  margin-bottom: 4px;
+  font-style: italic;
+}
+
+.ls-subtitle-translated {
+  font-size: 22px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.5;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  letter-spacing: 0.02em;
+}
+
+/* Thèmes de couleur */
+#livesubtitles-container[data-theme="cyan"]   .ls-subtitle-translated { color: #00e5ff; }
+#livesubtitles-container[data-theme="yellow"] .ls-subtitle-translated { color: #ffd600; }
+#livesubtitles-container[data-theme="white"]  .ls-subtitle-translated { color: #ffffff; }
+#livesubtitles-container[data-theme="green"]  .ls-subtitle-translated { color: #69ff47; }
+
+/* Indicateur de statut */
+#livesubtitles-status {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 12px;
+  color: #fff;
+  animation: ls-fadein 0.3s ease;
+  pointer-events: none;
+}
+
+.ls-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #aaa;
+  box-shadow: none;
+  animation: none;
+}
+
+.ls-status-dot.listening {
+  background: #00e5ff;
+  box-shadow: 0 0 8px #00e5ff;
+  animation: ls-pulse 1.5s infinite;
+}
+
+.ls-status-dot.error {
+  background: #ff5252;
+  box-shadow: 0 0 6px #ff5252;
+}
+
+.ls-status-dot.idle {
+  background: #aaa;
+}
+
+/* Handle de déplacement */
+#livesubtitles-drag-handle {
+  position: fixed;
+  bottom: 130px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  cursor: move;
+  width: 40px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  transition: background 0.2s;
+  pointer-events: all;
+}
+
+#livesubtitles-drag-handle:hover {
+  background: rgba(0, 229, 255, 0.5);
+}
+
+/* Animations */
+@keyframes ls-fadein {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ls-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #livesubtitles-container { width: 95%; bottom: 60px; }
+  .ls-subtitle-translated  { font-size: 16px; }
+  .ls-subtitle-original    { font-size: 12px; }
+}
