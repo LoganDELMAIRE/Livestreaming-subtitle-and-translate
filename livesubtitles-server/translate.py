@@ -59,6 +59,12 @@ class Translator:
         )
 
     def _translate_sync(self, text: str, from_code: str, to_code: str) -> str:
+        # MyMemory first for pairs without a direct Argos package (e.g. es→fr, es→de)
+        if from_code != "en" and to_code != "en":
+            result = _mymemory_translate(text, from_code, to_code)
+            if result and result != text:
+                return result
+
         if self._argos_available:
             result = _argos_translate(text, from_code, to_code)
             if result and result != text:
@@ -68,7 +74,7 @@ class Translator:
         if result and result != text:
             return result
 
-        logger.warning(f"All translations failed for {from_code}→{to_code}") 
+        logger.warning(f"All translations failed for {from_code}→{to_code}")
         return text
 
     def get_installed_pairs(self) -> list[dict[str, str]]:

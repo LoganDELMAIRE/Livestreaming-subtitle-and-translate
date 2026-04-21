@@ -100,7 +100,7 @@ class Transcriber:
                 audio_input,
                 language=lang,
                 task=task,
-                beam_size=5,
+                beam_size=8,
                 vad_filter=True,
                 vad_parameters={"min_silence_duration_ms": 500},
             )

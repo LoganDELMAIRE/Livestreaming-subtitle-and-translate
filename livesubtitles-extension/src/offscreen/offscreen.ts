@@ -4,8 +4,8 @@ import type { TranscribeResponse } from '../types/api';
 import { SERVER_BASE_URL, MIN_AUDIO_BYTES, BACKOFF_DELAYS_MS, MAX_QUEUE_DEPTH } from '../shared/constants';
 
 const SILENCE_RMS_THRESHOLD = 0.008;
-const SILENCE_TRIGGER_MS    = 500;
-const MIN_CHUNK_MS          = 1000;
+const SILENCE_TRIGGER_MS    = 700;
+const MIN_CHUNK_MS          = 1500;
 const MAX_CHUNK_MS          = 5000;
 
 let currentTabId: number | null = null;
