@@ -22,4 +22,5 @@ export type ExtensionMessage =
   | { action: 'SERVER_STATUS'; reachable: boolean; modelLoaded: string | null }
   | { action: 'GET_STATUS' }
   | { action: 'GET_ACTIVE_TAB' }
-  | { action: 'UPDATE_SETTINGS'; settings: Partial<Settings> };
+  | { action: 'UPDATE_SETTINGS'; settings: Partial<Settings> }
+  | { action: 'SAVE_LOGS'; transcriptLines: string[]; translatedLines: string[] };

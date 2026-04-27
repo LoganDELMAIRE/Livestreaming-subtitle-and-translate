@@ -24,6 +24,9 @@ let chunkQueue: Blob[] = [];
 let backoffIndex = 0;
 let backoffTimer: ReturnType<typeof setTimeout> | null = null;
 
+let transcriptLog: string[] = [];
+let translatedLog: string[] = [];
+
 chrome.runtime.sendMessage({ action: 'OFFSCREEN_READY' } satisfies ExtensionMessage).catch(() => {});
 
 chrome.runtime.onMessage.addListener(
@@ -83,6 +86,17 @@ async function handleStart(streamId: string, settings: Settings, tabId: number):
 
 function handleStop(): void {
   isRunning = false;
+
+  if (transcriptLog.length > 0 || translatedLog.length > 0) {
+    chrome.runtime.sendMessage({
+      action: 'SAVE_LOGS',
+      transcriptLines: [...transcriptLog],
+      translatedLines: [...translatedLog],
+    } satisfies ExtensionMessage).catch(() => {});
+  }
+  transcriptLog = [];
+  translatedLog = [];
+
   audioChunks = [];
   chunkQueue = [];
   pendingRequest = false;
@@ -304,6 +318,16 @@ function sendTranscriptFull(
   isFinal: boolean,
 ): void {
   if (!currentTabId) return;
+
+  if (currentSettings?.saveTranscript && transcript) {
+    const ts = new Date().toTimeString().slice(0, 8);
+    transcriptLog.push(`[${ts}] ${transcript}`);
+  }
+  if (currentSettings?.saveTranslated && translated) {
+    const ts = new Date().toTimeString().slice(0, 8);
+    translatedLog.push(`[${ts}] ${translated}`);
+  }
+
   chrome.runtime.sendMessage({
     action: 'TRANSCRIPT',
     text: transcript,

@@ -13,6 +13,8 @@ export interface Settings {
   autoActivate: boolean;
   serverPort: number;
   chunkDurationMs: number;
+  saveTranscript: boolean;
+  saveTranslated: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -26,4 +28,6 @@ export const DEFAULT_SETTINGS: Settings = {
   autoActivate: false,
   serverPort: 8765,
   chunkDurationMs: 4000,
+  saveTranscript: false,
+  saveTranslated: false,
 };

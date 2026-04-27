@@ -146,6 +146,30 @@ chrome.runtime.onMessage.addListener(
       return false;
     }
 
+    if (message.action === 'SAVE_LOGS') {
+      const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+      if (message.transcriptLines.length > 0) {
+        const content = message.transcriptLines.join('\n');
+        const dataUrl = 'data:text/plain;charset=utf-8,' + encodeURIComponent(content);
+        chrome.downloads.download({
+          url: dataUrl,
+          filename: `livesubtitles-original-${timestamp}.txt`,
+          saveAs: false,
+        });
+      }
+      if (message.translatedLines.length > 0) {
+        const content = message.translatedLines.join('\n');
+        const dataUrl = 'data:text/plain;charset=utf-8,' + encodeURIComponent(content);
+        chrome.downloads.download({
+          url: dataUrl,
+          filename: `livesubtitles-traduit-${timestamp}.txt`,
+          saveAs: false,
+        });
+      }
+      sendResponse({ ok: true });
+      return false;
+    }
+
     return false;
   }
 );

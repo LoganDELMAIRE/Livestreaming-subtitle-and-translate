@@ -9,7 +9,8 @@
     "offscreen",
     "storage",
     "tabs",
-    "activeTab"
+    "activeTab",
+    "downloads"
   ],
 
   "host_permissions": [

@@ -21,8 +21,10 @@ const targetLang    = document.getElementById('targetLang')    as HTMLSelectElem
 const whisperModel  = document.getElementById('whisperModel')  as HTMLSelectElement;
 const fontSize      = document.getElementById('fontSize')      as HTMLInputElement;
 const fontSizeValue = document.getElementById('fontSizeValue') as HTMLSpanElement;
-const showOriginal  = document.getElementById('showOriginal')  as HTMLInputElement;
-const autoActivate  = document.getElementById('autoActivate')  as HTMLInputElement;
+const showOriginal    = document.getElementById('showOriginal')    as HTMLInputElement;
+const autoActivate    = document.getElementById('autoActivate')    as HTMLInputElement;
+const saveTranscript  = document.getElementById('saveTranscript')  as HTMLInputElement;
+const saveTranslated  = document.getElementById('saveTranslated')  as HTMLInputElement;
 
 async function checkServer(): Promise<void> {
   serverText.textContent = 'Checking...';
@@ -104,6 +106,8 @@ fontSize.addEventListener('input', () => {
 
 showOriginal.addEventListener('change', () => saveAndApply({ showOriginal: showOriginal.checked }));
 autoActivate.addEventListener('change', () => saveAndApply({ autoActivate: autoActivate.checked }));
+saveTranscript.addEventListener('change', () => saveAndApply({ saveTranscript: saveTranscript.checked }));
+saveTranslated.addEventListener('change', () => saveAndApply({ saveTranslated: saveTranslated.checked }));
 
 document.getElementById('colorPicker')?.addEventListener('click', (e) => {
   const btn = (e.target as HTMLElement).closest('[data-theme]') as HTMLElement | null;
@@ -127,8 +131,10 @@ function applySettingsToUI(s: Settings): void {
   whisperModel.value = s.whisperModel;
   fontSize.value     = String(s.fontSize);
   fontSizeValue.textContent = String(s.fontSize);
-  showOriginal.checked = s.showOriginal;
-  autoActivate.checked = s.autoActivate;
+  showOriginal.checked   = s.showOriginal;
+  autoActivate.checked   = s.autoActivate;
+  saveTranscript.checked = s.saveTranscript;
+  saveTranslated.checked = s.saveTranslated;
 
   document.querySelectorAll('.color-btn').forEach((b) => {
     const el = b as HTMLElement;
